@@ -1,0 +1,10 @@
+---
+test-case: negation of unknown number
+
+pre: ["r1.type=number"]
+
+code:
+  <start>: |
+    r1 = -r1
+
+post: ["r1.type=number"]

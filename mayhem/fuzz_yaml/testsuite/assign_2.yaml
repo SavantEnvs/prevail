@@ -1,0 +1,13 @@
+---
+test-case: re-assign immediate
+
+pre: ["r1.svalue=5", "r1.uvalue=5", "r1.type=number"]
+
+code:
+  <start>: |
+    r1 = 0
+
+post:
+  - r1.type=number
+  - r1.svalue=0
+  - r1.uvalue=0

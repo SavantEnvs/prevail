@@ -1,0 +1,17 @@
+---
+test-case: jump to fallthrough
+
+pre: []
+
+code:
+  <start>: |
+    r0 = 0
+    if r0 != 0 goto <exit>
+  <exit>: |
+    exit
+
+post:
+  - r0.type=number
+  - r0.svalue=0
+  - r0.uvalue=0
+messages: []

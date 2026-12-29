@@ -1,0 +1,10 @@
+---
+test-case: store to write-only shared memory
+
+pre: ["r1.type=shared", "r1.shared_offset=0", "r1.shared_region_size=8", "r1.shared_access=1"]
+
+code:
+  <start>: |
+    *(u64 *)(r1 + 0) = 0
+
+post: ["r1.type=shared", "r1.shared_offset=0", "r1.shared_region_size=8", "r1.shared_access=1"]

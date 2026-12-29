@@ -1,0 +1,6 @@
+---
+test-case: "parse INT_MIN+1 invariant"  # smallest number that does not underflow
+pre: ["r1.type=number", "r1.svalue=-9223372036854775807", "r1.uvalue=9223372036854775809"]
+code:
+  <start>: r1 = r1
+post: ["r1.type=number", "r1.svalue=-9223372036854775807", "r1.uvalue=9223372036854775809"]

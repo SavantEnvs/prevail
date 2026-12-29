@@ -1,0 +1,26 @@
+---
+test-case: observe entailed fails for partial observation
+
+pre:
+  - r0.type=number
+  - r0.svalue=0
+  - r0.uvalue=0
+
+code:
+  <start>: |
+    exit
+
+post:
+  - r0.type=number
+  - r0.svalue=0
+  - r0.uvalue=0
+
+observe:
+  - at: exit
+    point: post
+    mode: entailed
+    constraints:
+      - r0.svalue=0
+
+messages:
+  - "exit: observation entailed failed at post"

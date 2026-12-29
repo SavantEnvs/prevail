@@ -1,0 +1,11 @@
+---
+test-case: load from read-only shared memory
+
+pre: ["r1.type=shared", "r1.shared_offset=0", "r1.shared_region_size=8", "r1.shared_access=-1"]
+
+code:
+  <start>: |
+    r2 = *(u64 *)(r1 + 0)
+
+post: ["r1.type=shared", "r1.shared_offset=0", "r1.shared_region_size=8", "r1.shared_access=-1",
+       "r2.type=number"]

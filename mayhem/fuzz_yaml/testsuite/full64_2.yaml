@@ -1,0 +1,12 @@
+---
+test-case: compute an interval that can only be represented using an unsigned interval
+
+pre: ["r1.type=number", "r1.svalue=[9223372036854775805, 9223372036854775807]", "r1.uvalue=[9223372036854775805, 9223372036854775807]"]
+
+code:
+  <start>: |
+    r1 += 2 ; result is [INT64_MAX, INT64_MAX+2]
+
+post:
+  - r1.type=number
+  - r1.uvalue=[9223372036854775807, 9223372036854775809]

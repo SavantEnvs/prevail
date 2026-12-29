@@ -1,0 +1,25 @@
+---
+test-case: do-while loop that leaves its array by one byte
+
+# The runs in which every store is within the stack never leave the loop.
+
+pre: ["r10.type=stack", "r10.stack_offset=4096", "r10.stack_frame_top=4096"]
+
+code:
+  <start>: |
+    r6 = 0
+  <loop>: |
+    r1 = r10
+    r1 += r6
+    *(u8 *)(r1 - 16) = 0
+    r6 += 1
+    if r6 < 17 goto <loop>
+  <out>: |
+    r0 = 0
+    exit
+
+post: ["_|_"]
+
+messages:
+  - "3: Upper bound must be at most total_stack_size (valid_access(r1.offset-16, width=1) for write)"
+  - "5:6: Code becomes unreachable (assume r6 >= 17)"

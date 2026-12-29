@@ -1,0 +1,22 @@
+---
+# The loop makes four iterations; its head is reached a fifth time, to exit.
+test-case: while loop, unsigned gte, within max_loop_iterations
+options: ["termination", "max_loop_iterations=4"]
+pre: []
+
+code:
+  <start>: |
+    r0 = 0
+  <loop>: |
+    if r0 >= 4 goto <out>
+    r0 += 1
+    goto <loop>
+  <out>: |
+    exit
+
+post:
+  - "r0.type=number"
+  - "r0.svalue=4"
+  - "r0.uvalue=r0.svalue"
+  - "pc[1]=5"
+  - "pc[1]=r0.svalue+1"

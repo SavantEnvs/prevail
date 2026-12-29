@@ -1,0 +1,39 @@
+---
+test-case: non-adjacent type join num and shared
+
+pre: ["r0.type=number",
+      "r8.type=number", "r8.svalue=4", "r8.uvalue=4",
+      "r9.type=shared", "r9.shared_offset=0", "r9.shared_region_size=64"]
+
+code:
+  <start>: |
+    if r0 == 0 goto <shared>
+  <num>: |
+    r2 = r8
+    goto <out>
+  <shared>: |
+    r2 = r9
+    goto <out>
+  <out>: |
+    r3 = r2
+
+# {num(3), shared(7)} — zone interval [3,7] adds ctx, packet, stack
+post:
+  - r0.type=number
+  - r0.uvalue=[0, +oo]
+  - r2.shared_offset=0
+  - r2.shared_region_size=64
+  - r2.svalue=4
+  - r2.uvalue=4
+  - r2.type in {number, shared}
+  - r3.shared_offset=0
+  - r3.shared_region_size=r2.shared_region_size
+  - r3.svalue=4
+  - r3.type=r2.type
+  - r3.uvalue=4
+  - r8.svalue=4
+  - r8.type=number
+  - r8.uvalue=4
+  - r9.shared_offset=0
+  - r9.shared_region_size=64
+  - r9.type=shared

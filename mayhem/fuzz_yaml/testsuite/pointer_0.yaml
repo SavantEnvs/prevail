@@ -1,0 +1,18 @@
+---
+test-case: 32-bit pointer truncation - addition
+
+pre:
+  - "r1.ctx_offset=0"
+  - "r1.type=ctx"
+
+# Trigger 32-bit ALU operation without changing the value
+code:
+  <start>: |
+    w1 += 0
+    r2 = *(u32 *)(r1 + 0)
+
+post:
+  - "_|_"
+
+messages:
+  - "1: Invalid type (r1.type in {ctx, stack, packet, shared, socket, alloc_mem})"

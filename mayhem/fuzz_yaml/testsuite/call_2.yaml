@@ -1,0 +1,39 @@
+---
+test-case: bpf_map_lookup_elem copied null check discards stale destination kind values
+
+pre: ["r1.type=map_fd", "r1.map_fd=1",
+      "r10.type=stack", "r10.stack_offset=512", "r10.stack_frame_top=512",
+      "r2.type=stack", "r2.stack_offset=504", "r2.stack_frame_top=512",
+      "r6.type=stack", "r6.stack_offset=504", "r6.stack_frame_top=512",
+      "r7.type=number", "r7.svalue=-1",
+      "s[504...511].type=number"]
+
+code:
+  <start>: |
+    call 1; bpf_map_lookup_elem
+    r7 = r0
+    if r7 == 0 goto <exit>
+    r1 = r7
+    r2 = r6
+    call 1; bpf_map_lookup_elem
+  <exit>: |
+    exit
+
+# The null branch returns null, which is the number 0.
+post:
+  - r0.type=number
+  - r0.svalue=0
+  - r0.uvalue=0
+  - r6.type=stack
+  - r6.stack_offset=504
+  - r6.stack_frame_top=512
+  - r7.type=number
+  - r7.svalue=0
+  - r7.uvalue=0
+  - r10.type=stack
+  - r10.stack_offset=512
+  - r10.stack_frame_top=512
+  - s[504...511].type=number
+
+messages:
+  - "5: Invalid type (r1.type == map_fd)"

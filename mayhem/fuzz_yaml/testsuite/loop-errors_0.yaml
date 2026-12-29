@@ -1,0 +1,35 @@
+---
+test-case: do-while loop over an array on the stack
+
+# After widening, r6 has no upper bound, and the store may be anywhere above the array. If it is not, then r6 is at most
+# 15, and the condition of the loop lets the next pass start from [0, 9].
+
+pre: ["r10.type=stack", "r10.stack_offset=4096", "r10.stack_frame_top=4096"]
+
+code:
+  <start>: |
+    r6 = 0
+  <loop>: |
+    r1 = r10
+    r1 += r6
+    *(u8 *)(r1 - 16) = 0
+    r6 += 1
+    if r6 < 10 goto <loop>
+  <out>: |
+    r1 = 0
+    r0 = 0
+    exit
+
+post:
+  - r0.type=number
+  - r0.svalue=0
+  - r0.uvalue=0
+  - r1.type=number
+  - r1.svalue=0
+  - r1.uvalue=0
+  - r6.type=number
+  - r6.svalue=10
+  - r6.uvalue=r6.svalue
+  - r10.type=stack
+  - r10.stack_offset=4096
+  - r10.stack_frame_top=4096

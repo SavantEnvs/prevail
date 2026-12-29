@@ -1,0 +1,17 @@
+---
+# Sign-extending load: svalue narrows to the signed-byte range, but uvalue is
+# havoced (left absent below) since a negative result's unsigned 64-bit view is
+# not a single interval.
+test-case: read 8bit signed narrows svalue only
+
+pre: ["meta_offset=0", "packet_size=20",
+      "r1.type=packet", "r1.packet_offset=0"]
+
+code:
+  <start>: |
+    r2 = *(s8 *)(r1 + 0)
+
+post: ["meta_offset=0", "packet_size=20",
+       "r1.type=packet", "r1.packet_offset=0",
+       "r2.type=number", "r2.svalue=[-128, 127]"]
+messages: []

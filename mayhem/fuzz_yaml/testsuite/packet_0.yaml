@@ -1,0 +1,14 @@
+---
+test-case: read 8bit is unsigned
+
+pre: ["meta_offset=0", "packet_size=20",
+      "r1.type=packet", "r1.packet_offset=0"]
+
+code:
+  <start>: |
+    r2 = *(u8 *)(r1 + 0)
+
+post: ["meta_offset=0", "packet_size=20",
+       "r1.type=packet", "r1.packet_offset=0",
+       "r2.type=number", "r2.svalue=[0, 255]", "r2.uvalue=[0, 255]"]
+messages: []

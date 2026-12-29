@@ -1,0 +1,17 @@
+---
+test-case: multiplication of a number and an uninitialized register
+
+pre:
+  - "r0.type=number"
+  - "r0.uvalue=1"
+  - "r0.svalue=1"
+
+code:
+  <start>: |
+    r0 *= r3
+
+post:
+  - "_|_"
+
+messages:
+  - "0: Invalid type (r3.type == number)"

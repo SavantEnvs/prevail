@@ -1,0 +1,12 @@
+---
+test-case: Bitwise OR reg
+
+pre: ["r1.type=number", "r1.svalue=-9223372036854775808", "r1.uvalue=9223372036854775808",
+      "r2.type=number", "r2.svalue=1", "r2.uvalue=1"]
+
+code:
+  <start>: |
+    r1 |= r2 ; 0x8000000000000000 | 1
+
+post: ["r1.type=number", "r1.svalue=-9223372036854775807", "r1.uvalue=9223372036854775809",
+       "r2.type=number", "r2.svalue=1", "r2.uvalue=1"]

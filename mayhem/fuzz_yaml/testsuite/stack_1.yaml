@@ -1,0 +1,25 @@
+---
+test-case: stack load 16 bits big-endian across multiple variables
+
+pre: ["r10.type=stack", "r10.stack_offset=512", "r10.stack_frame_top=512",
+      "s[504...504].type=number", "s[504...504].svalue=2", "s[504...504].uvalue=2",
+      "s[505...505].type=number", "s[505...505].svalue=1", "s[505...505].uvalue=1"]
+
+options: ["big_endian"]
+
+code:
+  <start>: |
+    r0 = *(u16 *)(r10 - 8) ; load 2 bytes spanning s[504...505]: 0x02 and 0x01 -> 0x0201
+
+post:
+  - r10.type=stack
+  - r10.stack_offset=512
+  - r10.stack_frame_top=512
+  - s[504...505].type=number
+  - s[504].svalue=2
+  - s[504].uvalue=2
+  - s[505].svalue=1
+  - s[505].uvalue=1
+  - r0.type=number
+  - r0.svalue=513
+  - r0.uvalue=513

@@ -1,0 +1,13 @@
+---
+test-case: subtract INT_MIN immediate, 32-bit
+
+pre: ["r0.type=number", "r0.svalue=0", "r0.uvalue=0"]
+
+code:
+  <start>: |
+    w0 -= -2147483648
+
+post:
+  - r0.type=number
+  - r0.svalue=2147483648
+  - r0.uvalue=2147483648

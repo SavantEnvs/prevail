@@ -1,0 +1,35 @@
+---
+test-case: code that only the first passes over a loop reach
+
+# r6 is at most 10, but while it has no upper bound, the load at <bad> seems reachable.
+
+pre: ["r10.type=stack", "r10.stack_offset=4096", "r10.stack_frame_top=4096"]
+
+code:
+  <start>: |
+    r6 = 0
+  <loop>: |
+    r6 += 1
+    if r6 > 100 goto <bad>
+  <next>: |
+    if r6 < 10 goto <loop>
+  <out>: |
+    r0 = 0
+    exit
+  <bad>: |
+    r0 = *(u64 *)(r5 + 0)
+    goto <next>
+
+post:
+  - r0.type=number
+  - r0.svalue=0
+  - r0.uvalue=0
+  - r6.type=number
+  - r6.svalue=10
+  - r6.uvalue=r6.svalue
+  - r10.type=stack
+  - r10.stack_offset=4096
+  - r10.stack_frame_top=4096
+
+messages:
+  - "2:6: Code becomes unreachable (assume r6 > 100)"

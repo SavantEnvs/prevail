@@ -1,0 +1,17 @@
+---
+test-case: small zext relational nop
+
+pre: ["r1.type=number", "r1.uvalue=[0, 5]",
+      "r2.type=number", "r2.uvalue=[0, 5]",
+      "r2.uvalue=r1.uvalue"]
+
+code:
+  <start>: |
+    w1 = r1 ; nop
+
+post:
+  - r1.type=number
+  - r1.svalue=[0, 5]
+  - r1.uvalue=r1.svalue
+  - r2.type=number
+  - r2.uvalue=[0, 5]

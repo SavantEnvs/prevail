@@ -1,0 +1,13 @@
+---
+test-case: add immediate to large number range
+
+pre: ["r0.type=number", "r0.svalue=[2147483645, 2147483647]", "r0.uvalue=[2147483645, 2147483647]"]
+
+code:
+  <start>: |
+    r0 += 4 ; make sure value does not become a negative 64 bit number
+
+post:
+  - r0.type=number
+  - r0.svalue=[2147483649, 2147483651]
+  - r0.uvalue=r0.svalue

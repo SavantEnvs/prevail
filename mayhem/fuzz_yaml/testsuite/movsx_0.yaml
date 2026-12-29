@@ -1,0 +1,16 @@
+---
+test-case: movsx8 register to 32 bits
+
+pre: ["r1.svalue=384", "r1.uvalue=384", "r1.type=number", "r1.uvalue=r1.svalue"]
+
+code:
+  <start>: |
+    w2 s8= r1
+
+post:
+  - r1.type=number
+  - r1.svalue=384
+  - r1.uvalue=r1.svalue
+  - r2.type=number
+  - r2.svalue=4294967168
+  - r2.uvalue=4294967168

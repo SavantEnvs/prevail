@@ -1,0 +1,6 @@
+---
+test-case: "parse -1 invariant"
+pre: ["r1.type=number", "r1.svalue=-1", "r1.uvalue=18446744073709551615"]
+code:
+  <start>: r1 = r1
+post: ["r1.type=number", "r1.svalue=-1", "r1.uvalue=18446744073709551615"]

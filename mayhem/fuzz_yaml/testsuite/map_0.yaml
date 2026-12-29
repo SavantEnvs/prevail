@@ -1,0 +1,10 @@
+---
+test-case: load_map_address
+pre: []
+code:
+  <start>: |
+    r2 = map_val(1) + 8
+post:
+  - r2.shared_offset=8
+  - r2.shared_region_size=4
+  - r2.type=shared

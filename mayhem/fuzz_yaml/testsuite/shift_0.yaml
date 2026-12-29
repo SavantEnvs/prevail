@@ -1,0 +1,13 @@
+---
+test-case: 64-bit unsigned right shift singleton by imm
+
+pre: ["r1.type=number", "r1.svalue=4294967297", "r1.uvalue=4294967297"]
+
+code:
+  <start>: |
+    r1 >>= 16 ; 0x100000001 >> 16 = 0x10000
+
+post:
+  - r1.type=number
+  - r1.svalue=65536
+  - r1.uvalue=65536

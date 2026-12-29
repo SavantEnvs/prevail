@@ -1,0 +1,23 @@
+---
+test-case: observe consistent with partial observation
+
+pre:
+  - r0.type=number
+  - r0.svalue=0
+  - r0.uvalue=0
+
+code:
+  <start>: |
+    exit
+
+post:
+  - r0.type=number
+  - r0.svalue=0
+  - r0.uvalue=0
+
+observe:
+  - at: exit
+    point: post
+    mode: consistent
+    constraints:
+      - r0.svalue=0

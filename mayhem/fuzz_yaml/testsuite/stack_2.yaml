@@ -1,0 +1,31 @@
+---
+test-case: stack load 32 bits little-endian across multiple variables
+
+pre: ["r10.type=stack", "r10.stack_offset=512", "r10.stack_frame_top=512",
+      "s[504...504].type=number", "s[504...504].svalue=120", "s[504...504].uvalue=120",
+      "s[505...505].type=number", "s[505...505].svalue=86", "s[505...505].uvalue=86",
+      "s[506...506].type=number", "s[506...506].svalue=52", "s[506...506].uvalue=52",
+      "s[507...507].type=number", "s[507...507].svalue=18", "s[507...507].uvalue=18"]
+
+options: ["!big_endian"]
+
+code:
+  <start>: |
+    r0 = *(u32 *)(r10 - 8) ; load s[504...507]: 0x12345678 on little-endian
+
+post:
+  - r10.type=stack
+  - r10.stack_offset=512
+  - r10.stack_frame_top=512
+  - s[504...507].type=number
+  - s[504].svalue=120
+  - s[504].uvalue=120
+  - s[505].svalue=86
+  - s[505].uvalue=86
+  - s[506].svalue=52
+  - s[506].uvalue=52
+  - s[507].svalue=18
+  - s[507].uvalue=18
+  - r0.type=number
+  - r0.svalue=305419896
+  - r0.uvalue=305419896

@@ -1,0 +1,16 @@
+---
+# A wide store starting before a pointer slot still overlaps it and must be rejected.
+test-case: store overlapping ctx data pointer slot is rejected
+
+pre: ["r1.type=ctx", "r1.ctx_offset=0",
+      "r2.type=number", "r2.svalue=0", "r2.uvalue=0"]
+
+code:
+  <start>: |
+    *(u64 *)(r1 + 0) = r2
+
+post:
+  - "_|_"
+
+messages:
+  - "0: Cannot write to context pointer field (valid_access(r1.offset, width=8) for write)"

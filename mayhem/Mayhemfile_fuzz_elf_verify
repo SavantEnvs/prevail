@@ -1,0 +1,9 @@
+project: savantenvs/prevail
+target: fuzz_elf_verify
+cmds:
+  - cmd: /mayhem/fuzz_elf_verify
+    libfuzzer: true
+    timeout: 20
+    testsuite:
+      - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+      - file://mayhem/fuzz_elf_verify/testsuite

@@ -1,0 +1,33 @@
+---
+test-case: non-adjacent type join map_fd and ctx
+
+pre: ["r0.type=number",
+      "r8.type=map_fd", "r8.map_fd=1",
+      "r9.type=ctx", "r9.ctx_offset=0"]
+
+code:
+  <start>: |
+    if r0 == 0 goto <ctx>
+  <mapfd>: |
+    r2 = r8
+    goto <out>
+  <ctx>: |
+    r2 = r9
+    goto <out>
+  <out>: |
+    r3 = r2
+
+# Zone domain would produce: r2.type in {map_fd, num, ctx} (spurious num)
+post:
+  - r0.type=number
+  - r0.uvalue=[0, +oo]
+  - r2.ctx_offset=0
+  - r2.map_fd=1
+  - r2.type in {map_fd, ctx}
+  - r3.ctx_offset=0
+  - r3.map_fd=1
+  - r3.type=r2.type
+  - r8.map_fd=1
+  - r8.type=map_fd
+  - r9.ctx_offset=0
+  - r9.type=ctx

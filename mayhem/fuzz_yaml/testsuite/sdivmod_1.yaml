@@ -1,0 +1,15 @@
+---
+test-case: integer divided by map_fd
+
+pre: ["r1.type=number", "r1.svalue=6", "r1.uvalue=6",
+      "r2.type=map_fd", "r2.map_fd=1"]
+
+code:
+  <start>: |
+    r1 s/= r2
+
+post:
+  - "_|_"
+
+messages:
+  - "0: Invalid type (r2.type == number)"

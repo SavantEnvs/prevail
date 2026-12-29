@@ -1,0 +1,10 @@
+---
+test-case: load_map_fd_by_index
+pre: []
+code:
+  <start>: |
+    r1 = map_by_idx(0)
+
+post:
+  - r1.map_fd=0
+  - r1.type=map_fd

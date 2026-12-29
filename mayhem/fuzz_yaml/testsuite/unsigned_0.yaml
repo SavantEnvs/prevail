@@ -1,0 +1,9 @@
+---
+test-case: "assume 0 < 0 implies bottom"
+pre: ["r1.type=number", "r1.svalue=0", "r1.uvalue=0"]
+code:
+  <start>: assume r1 < 0
+post:
+  - "_|_"
+messages:
+  - "0: Code becomes unreachable (assume r1 < 0)"

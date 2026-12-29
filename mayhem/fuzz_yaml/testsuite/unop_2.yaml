@@ -1,0 +1,10 @@
+---
+test-case: negation of 64-bit singleton number
+
+pre: ["r1.type=number", "r1.svalue=5", "r1.uvalue=5"]
+
+code:
+  <start>: |
+    r1 = -r1
+
+post: ["r1.type=number", "r1.svalue=-5", "r1.uvalue=18446744073709551611"]

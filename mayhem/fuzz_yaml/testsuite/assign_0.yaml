@@ -1,0 +1,13 @@
+---
+test-case: assign immediate
+
+pre: []
+
+code:
+  <start>: |
+    w1 = 0
+
+post:
+  - r1.type=number
+  - r1.svalue=0
+  - r1.uvalue=0

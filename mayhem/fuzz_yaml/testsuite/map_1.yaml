@@ -1,0 +1,10 @@
+---
+test-case: load_map_fd
+pre: []
+code:
+  <start>: |
+    r1 = map_fd 1
+
+post:
+  - r1.map_fd=1
+  - r1.type=map_fd

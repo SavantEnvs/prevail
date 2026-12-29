@@ -1,0 +1,10 @@
+---
+test-case: add immediate to unknown number
+
+pre: ["r1.type=number"]
+
+code:
+  <start>: |
+    r1 += 0
+
+post: ["r1.type=number"]

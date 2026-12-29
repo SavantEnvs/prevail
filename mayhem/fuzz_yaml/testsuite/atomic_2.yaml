@@ -1,0 +1,12 @@
+---
+test-case: atomic 64-bit ADD shared
+
+pre: ["r1.type=number", "r1.svalue=2", "r1.uvalue=2",
+      "r2.type=shared", "r2.shared_region_size=16", "r2.shared_offset=4"]
+
+code:
+  <start>: |
+    lock *(u64 *)(r2 + 4) += r1
+
+post: ["r1.type=number", "r1.svalue=2", "r1.uvalue=2",
+       "r2.type=shared", "r2.shared_region_size=16", "r2.shared_offset=4"]

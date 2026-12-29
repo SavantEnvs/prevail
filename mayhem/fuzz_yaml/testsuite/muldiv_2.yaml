@@ -1,0 +1,14 @@
+---
+test-case: 64bit division - negative divisor
+
+pre: ["r0.type=number", "r0.svalue=0", "r0.uvalue=0"]
+
+code:
+  <start>: |
+    r0 = 4194435072
+    r0 /= 4096655360
+
+post:
+  - r0.type=number
+  - r0.svalue=1
+  - r0.uvalue=1

@@ -1,0 +1,15 @@
+---
+test-case: integer divided by non-integer
+
+pre: ["r1.type=number", "r1.svalue=6", "r1.uvalue=6",
+      "r2.svalue=1", "r2.uvalue=1"]
+
+code:
+  <start>: |
+    r1 s/= r2
+
+post:
+  - "_|_"
+
+messages:
+  - "0: Invalid type (r2.type == number)"

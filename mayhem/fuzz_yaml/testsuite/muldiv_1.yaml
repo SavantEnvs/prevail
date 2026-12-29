@@ -1,0 +1,13 @@
+---
+test-case: 32bit modulo - negative divisor
+pre: ["r0.type=number", "r0.svalue=0", "r0.uvalue=0"]
+
+code:
+  <start>: |
+    w0 = 4194435072
+    w0 %= 4096655360
+
+post:
+  - r0.type=number
+  - r0.svalue=97779712
+  - r0.uvalue=97779712
